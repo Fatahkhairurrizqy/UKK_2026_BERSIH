@@ -1,0 +1,101 @@
+/* Reset dan Font */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    /* Gunakan background image sekolah Anda jika ada */
+    background: linear-gradient(rgba(200, 50, 50, 0.7), rgba(200, 50, 50, 0.7)), 
+                url('background-sekolah.jpg'); 
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container-edit {
+    background-color: rgba(255, 255, 255, 0.6); /* Transparan seperti image_cc579b.png */
+    width: 100%;
+    max-width: 450px;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+.logo-edit {
+    width: 80px;
+    background: white;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 15px;
+}
+
+.container-edit h2 {
+    color: #b31419;
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+
+.container-edit p {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+/* Form Styling */
+.form-group {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    color: #444;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.form-group input, 
+.form-group select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1.5px solid #aebed1;
+    border-radius: 10px;
+    background-color: #e8f0fe; /* Warna biru muda input di gambar */
+    font-size: 16px;
+    outline: none;
+}
+
+/* Button Styling */
+.btn-save {
+    width: 100%;
+    padding: 12px;
+    background-color: #e31e24;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+
+.btn-save:hover {
+    background-color: #b31419;
+}
+
+.link-back {
+    display: inline-block;
+    margin-top: 20px;
+    color: #e31e24;
+    text-decoration: none;
+    font-size: 14px;
+}

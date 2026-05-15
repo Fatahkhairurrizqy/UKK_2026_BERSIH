@@ -7,7 +7,7 @@
 
 body {
   background:
-    linear-gradient(rgba(244, 102, 102, 0.9), rgba(237, 8, 8, 0.9)),
+    linear-gradient(rgba(227, 103, 103, 0.9), rgba(222, 214, 214, 0.9)),
     url("sekolah.jpeg");
   background-size: cover;
   background-position: center;
@@ -25,7 +25,7 @@ body {
 }
 
 .auth-box {
-  background: white;
+  background: rgb(226, 162, 162);
   padding: 40px;
   border-radius: 15px;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
@@ -46,13 +46,13 @@ body {
 }
 
 .logo h1 {
-  color: #dc2626;
+  color: #ab6969;
   font-size: 28px;
   font-weight: bold;
 }
 
 .logo p {
-  color: #666;
+  color: #a66666;
   font-size: 14px;
 }
 
@@ -63,7 +63,7 @@ body {
 .form-group label {
   display: block;
   margin-bottom: 8px;
-  color: #333;
+  color: #634040;
   font-weight: 600;
   font-size: 14px;
 }
@@ -72,7 +72,7 @@ body {
 .form-group select {
   width: 100%;
   padding: 12px 15px;
-  border: 2px solid #e5e7eb;
+  border: 2px solid #67738b;
   border-radius: 8px;
   font-size: 14px;
   transition: all 0.3s;
@@ -238,8 +238,9 @@ body {
 }
 
 .stat-card.only-alumni {
-  background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
+  background: linear-gradient(135deg, #fa0c0c 0%, #ef4444 100%);
   color: white;
+  box-shadow: 0 4px 27px rgba(8, 5, 5, 8);
 }
 
 .stat-card h3 {

@@ -1,8 +1,16 @@
 <?php
 require 'config.php';
 
+// 1. Cek jika sudah login, arahkan ke dashboard yang tepat sesuai role
 if (isset($_SESSION['logged_in']) && $_SESSION['logged_in'] === true) {
-    header("Location: dashboard.php");
+    // Pastikan string sesuai dengan ENUM di database: 'super admin'
+    if ($_SESSION['role'] === 'super admin') {
+        header("Location: dashboard_super_admin.php");
+    } elseif ($_SESSION['role'] === 'admin') {
+        header("Location: dashboard_admin.php");
+    } else {
+        header("Location: dashboard_user.php");
+    }
     exit;
 }
 
@@ -20,13 +28,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     
     if ($row = mysqli_fetch_assoc($result)) {
         if (password_verify($password, $row['password'])) {
+            
+            // --- TAMBAHAN FITUR CEK BLOKIR ---
+            if (isset($row['is_blocked']) && $row['is_blocked'] == 1) {
+                header("Location: blocked_info.php");
+                exit;
+            }
+            // ---------------------------------
+
+            // Set Session Data
             $_SESSION['logged_in'] = true;
             $_SESSION['user_id'] = $row['id'];
             $_SESSION['username'] = $row['username'];
             $_SESSION['nama'] = $row['nama_lengkap'];
-            $_SESSION['role'] = $row['role'];
+            $_SESSION['role'] = $row['role']; // Mengambil nilai dari DB (misal: 'super admin')
             
-            header("Location: dashboard.php");
+            // 2. LOGIKA PENGARAHAN BERDASARKAN ROLE
+            if ($_SESSION['role'] === 'super admin') {
+                header("Location: dashboard_super_admin.php");
+            } elseif ($_SESSION['role'] === 'admin') {
+                header("Location: dashboard_admin.php");
+            } else {
+                header("Location: dashboard_user.php");
+            }
             exit;
         }
     }
