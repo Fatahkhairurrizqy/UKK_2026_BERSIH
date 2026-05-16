@@ -20,7 +20,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $nama_lengkap = trim($_POST['nama_lengkap']);
     $username = trim($_POST['username']);
     $password = $_POST['password'];
-    $role = $_POST['role']; // Nilai ini harus 'super admin' agar cocok dengan DB
     $jurusan = $_POST['jurusan'];
     $tahun_lulus = $_POST['tahun_lulus'];
     
@@ -126,15 +125,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <input type="number" name="tahun_lulus" min="2000" max="2099" required value="<?= isset($_POST['tahun_lulus']) ? htmlspecialchars($_POST['tahun_lulus']) : date('Y') ?>">
                 </div>
                 
-                <div class="form-group">
-                    <label>Role</label>
-                    <select name="role" required>
-                        <option value="user" <?= (isset($_POST['role']) && $_POST['role'] == 'user') ? 'selected' : '' ?>>User</option>
-                        <option value="admin" <?= (isset($_POST['role']) && $_POST['role'] == 'admin') ? 'selected' : '' ?>>Admin</option>
-                        <!-- PERBAIKAN: value harus 'super admin' (pakai spasi) -->
-                        <option value="super admin" <?= (isset($_POST['role']) && $_POST['role'] == 'super admin') ? 'selected' : '' ?>>Superadmin</option>
-                    </select>
-                </div>
                 
                 <button type="submit" class="btn">Daftar</button>
             </form>

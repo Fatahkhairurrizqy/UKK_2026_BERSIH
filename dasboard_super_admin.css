@@ -210,8 +210,7 @@ tbody td:last-child { border-right: 1px solid #eee; border-radius: 0 10px 10px 0
 }
 body {
   background:
-    linear-gradient(rgba(227, 103, 103, 0.9), rgba(222, 214, 214, 0.9)),
-    url("sekolah.jpeg");
+    url("./telkom.jpeg");
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
